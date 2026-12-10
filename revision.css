@@ -29,7 +29,9 @@
  .home-profile .personal-bio p{font-size:14px;line-height:1.9}
 }
 @media(max-width:760px){
- .home-paths{gap:16px;margin-top:22px}
+ .home-paths{grid-template-columns:1fr;gap:0;margin-top:20px}
+ .home-intro .home-paths>a,.home-intro .home-paths>a:last-child{padding:12px 0;border-bottom:0}
+ .home-intro .home-paths>a:last-child{border-bottom:1px solid var(--line)}
  .home-paths strong{font-size:15px}
  .home-paths a>span{font-size:12px}
  .home-capabilities .practice-links .practice-title{font-size:17px}
@@ -109,3 +111,67 @@
 .product-version-context img{display:block;width:100%;border:1px solid var(--line);border-radius:8px}
 .product-version-context figcaption{font-size:12px;color:var(--muted);margin-top:8px}
 @media(max-width:760px){.case-walkthrough ol{grid-template-columns:1fr}.project-info h3 .project-name-explanation{font-size:13px}}
+
+.capability-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:11px}
+.capability-header .capability-heading{margin-bottom:0}
+.capability-all-link{font-size:11px;color:var(--accent);white-space:nowrap}
+.capability-all-link:hover{text-decoration:underline;text-underline-offset:3px}
+/* v0.141: cartoon IP portrait layer & about avatar */
+.home-profile .portrait-layer.portrait-cartoon{display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(ellipse at 55% 42%,rgba(233,239,234,.55) 0%,rgba(240,244,241,.25) 52%,transparent 76%);mask-image:linear-gradient(to bottom,#000 45%,transparent 96%);-webkit-mask-image:linear-gradient(to bottom,#000 45%,transparent 96%)}
+.home-profile .portrait-layer.portrait-cartoon img{width:84%;max-width:410px;height:auto;object-fit:contain;opacity:.22;filter:saturate(.68) contrast(.96);transform:translate(4%,2%);user-select:none}
+.about-cartoon-avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;border:2px solid var(--line);box-shadow:0 8px 24px rgba(39,50,46,.08);margin-bottom:14px;display:block}
+@media(max-width:760px){.home-profile .portrait-layer.portrait-cartoon img{width:92%;opacity:.16}}
+
+/* v0.147: Personal Archive 4-module minimalist grid */
+.archive-module-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 28px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.archive-module-tabs button{padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;font-weight:500;transition:all .2s}
+.archive-module-tabs button:hover{color:var(--ink);border-color:var(--ink)}
+.archive-module-tabs button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.personal-archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:28px}
+.archive-item-card{text-align:left;padding:22px 20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;flex-direction:column;gap:10px;transition:border-color .2s,transform .2s}
+.archive-item-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.archive-item-label{font-size:11px;color:var(--accent);letter-spacing:.3px;font-weight:500}
+.archive-item-card h3{margin:0;font-size:16px;font-weight:600;line-height:1.45;color:var(--ink)}
+.archive-item-card p{margin:0;font-size:13px;line-height:1.7;color:var(--muted);flex:1}
+.archive-item-cta{font-size:12px;color:var(--ink);font-weight:500;margin-top:4px}
+.archive-item-card:hover .archive-item-cta{color:var(--accent)}
+@media(max-width:900px){.personal-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.personal-archive-grid{grid-template-columns:1fr}}
+
+/* v0.149: focused single-entry left CTA + zero-nesting right project triggers */
+.home-paths.home-paths-single{grid-template-columns:1fr}
+.practice-direct{display:flex;flex-direction:column}
+.practice-direct-btn{text-align:left;width:100%;padding:13px 0;border-bottom:1px solid var(--line);background:none;cursor:pointer;display:block;transition:opacity .2s}
+.practice-direct-btn:hover .practice-title{color:var(--accent)}
+.practice-direct-btn .practice-title small{font-size:12px;font-weight:400;color:var(--muted);margin-left:4px}
+.practice-direct-btn .project-role{display:block;font-size:12.5px;line-height:1.65;color:var(--muted);margin-top:4px}
+.practice-direct-btn .project-proof{display:block;font-size:12px;color:var(--accent);margin-top:5px}
+.practice-minor-btn{width:100%;padding:11px 0 4px;background:none;border:0;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);cursor:pointer}
+.practice-minor-btn strong{color:var(--ink);font-weight:600}
+.practice-minor-btn:hover{color:var(--accent)}
+
+/* v0.151: unmistakable segmented tabs for Works categories */
+.output-tabs-bar{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:28px 0 22px;padding:12px 14px;background:var(--lilac);border:1px solid var(--line);border-radius:8px}
+.output-tabs-hint{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.3px;padding-left:4px}
+#works .output-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0;border-bottom:0}
+#works .output-tabs button{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);font-size:13.5px;font-weight:500;cursor:pointer;transition:all .18s}
+#works .output-tabs button:hover{border-color:var(--accent);color:var(--accent)}
+#works .output-tabs button[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(82,117,101,.2)}
+#works .output-tabs .tab-count{display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:18px;padding:0 5px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(39,50,46,.08);color:var(--muted)}
+#works .output-tabs button[aria-selected="true"] .tab-count{background:rgba(255,255,255,.22);color:#fff}
+
+/* v0.154: keep project title & inline descriptor on one crisp line */
+.practice-direct-btn .practice-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px}
+.practice-direct-btn .practice-title small{display:inline;font-size:13.5px;font-weight:600;color:var(--ink);margin-left:2px}
+
+/* v0.156: direct official product link on home & modal header */
+.practice-direct-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.practice-direct-item .practice-direct-btn{padding:0;border-bottom:0}
+.practice-direct-links{display:flex;align-items:center;gap:14px;margin-top:6px;flex-wrap:wrap}
+.practice-direct-links .project-proof{margin-top:0;padding:0;background:none;border:0;font-size:12px;color:var(--accent);cursor:pointer}
+.practice-direct-links .project-proof:hover{text-decoration:underline;text-underline-offset:3px}
+.practice-direct-links .project-ext-link{font-size:12px;color:var(--ink);font-weight:500;padding:2px 9px;border:1px solid var(--line);border-radius:4px;background:#fff;transition:all .18s}
+.practice-direct-links .project-ext-link:hover{border-color:var(--accent);color:var(--accent)}
+.project-story .story-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.story-official-btn{display:inline-flex;align-items:center;gap:4px;padding:7px 14px;border-radius:6px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:500;white-space:nowrap;transition:opacity .18s}
+.story-official-btn:hover{opacity:.88}
