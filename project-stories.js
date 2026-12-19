@@ -1,223 +1,281 @@
 'use strict';
 
-// Short visual readings; the source material remains available in the project archive.
+// Plain-spoken, high-clarity PM case modals:
+// Zero pretentious jargon ("正交解耦 / Poka-Yoke / HITL / 白盒提采纳").
+// Clear human product logic: 1) What problem it solves -> 2) Common pitfall vs. Why I designed it this way -> 3) Deliverables & real 1-page proof.
+
 const projectStories = {
   notv: {
-    name:'Studio Work', descriptor:'视频创作 Agent · 原 NoTV', context:'NoDesk AI · 端云协同创作端',
-    thesis:'连接云端资产，免手写 Prompt 批量出片与定点返修。',
-    problem:'打通「查物料 → 挂 SKU Skill → 审 Plan → 并发出片 → 自然语言返修」，支撑水具、美妆等品类多场景/多类型（品宣、短剧、种草、口播）批量生产。',
-    role:'主导从 0 到 1 流程与 P0 需求定义、SKU / Meta Skill 规则搭建、一线生产迭代及杯壶/服饰录屏培训。',
-    value:'支撑苏泊尔等品牌年框稳定交付',
-    valueNote:'全程无需手写 Prompt 或反复上传粘贴；高频商品失真前置拦截，单镜头可定点返修。',
-    evidenceLink:['retake','看苏泊尔镜头返工与验收'],
-    handoff:{
-      engineering:'交付 P0 九张产品卡片需求稿、SKU Skill / Meta Skill、任务状态与验收要求。',
-      excerpts:[
-        ['P0 需求稿摘要','Plan 卡展示每段要用的素材和卖点。用户确认后，执行看板把计划拆成可提交、可追踪、可重跑的生成任务。'],
-        ['验收用例摘要','当一个提交单元生成失败，只重跑该单元，保留其他单元的结果。首轮检查区分可直接用、裁剪后可用和需要重生的片段。']
-      ],
-      operations:'交付杯子与服饰两类上手录屏及操作指引，讲清从素材准备、任务提交到结果回看的操作。将生产中的问题整理成版本反馈。',
-      prototype:'体验分镜确认、首条审核与局部返修。'
-    },
-    steps:[['输入','脚本、商品资料、参考素材'],['过程','Skill 编排 → 审核计划 → CLI / MCP 并发生成'],['输出','视频素材与修改记录；自然语言返修后复用规则']],
-    focus:'把商品约束和素材引用写进 Skill，让每次修改有明确的落点。'
+    name:'Studio Work', descriptor:'AIGC 视频创作 Agent · 原 NoTV', context:'0-1 主导 · 与云端 NoStudio 资产打通 · 商业年框投产',
+    summary:'面向电商内容团队的桌面端 <strong>0-1 视频创作 Agent</strong>——直接调取云端已建档的商品素材，解决人工写提示词、逐镜找图、单镜翻车整片重抽与手动剪辑割裂的痛点。',
+    flow:['自动写脚本','自动拆镜头','自动配商品图','批量生画面','口头提意见改片','自动剪辑成片'],
+    judgments:[
+      {
+        title:'设计 01 · 花算力生成前，先让人确认计划',
+        avoid:'输入一句话直接黑盒出整片，AI 理解偏一点整条作废',
+        decide:'设计 <mark class="pm-hl">P0 九张产品卡片流程</mark>：先把分镜、卖点和配图列成清单，<strong>人看一眼确认无误再开始跑</strong>，省算力少返工。'
+      },
+      {
+        title:'设计 02 · 大镜头拆小 + 哪段坏了只重跑哪段',
+        avoid:'8 秒长镜头硬塞提示词赌运气，一处变形整条重来',
+        decide:'改成 <strong>4 秒短镜头 + 生成前检查商品结构</strong>；<mark class="pm-hl">单个镜头不合格只单独重跑那一段</mark>，保留其他已过审画面。'
+      },
+      {
+        title:'设计 03 · 摸清模型能力边界，按复杂度分流方案',
+        avoid:'迷信一个视频模型包打天下，遇到短板死改提示词盲目抽卡',
+        decide:'横向实测 <code>Seedance 2 / Kling / Wan / H3</code> 能力边界做分流：<mark class="pm-hl">多角度图生 / 实拍动作引导 / 多槽位锁角色 / 实拍与后期切分</mark>，配 7 组回归样本防改坏。'
+      }
+    ],
+    outcome:'支撑苏泊尔、乐扣乐扣等品牌年框交付 · 围绕单镜一次可用率与少返工持续迭代（交付 P0 需求稿、三层 Skill 规则包、盲测集与培训录屏）',
+    capability:'0-1 长流程产品设计 · 局部容错体验 · 多模型能力边界分流'
   },
   nostudio: {
-    name:'NoStudio', descriptor:'云端平台 · 品牌资产与协作底座', context:'NoDesk AI · 端云协同云端底座',
-    thesis:'沉淀商品、场景与 Skill 资产，实现“一次生产、持续复用”。',
-    problem:'企业级云端 AI 设计工作空间，也是 Studio Work 的底层资产底座；集中管理品牌商品资料、参考素材、Skill 与生成记录，解决跨商品混用与重复沟通。',
-    role:'梳理「商品—卖点—Skill—素材」资产规则（区分说明资料与生成参考），制定覆盖预检、提交、下载与费用回读的端到端验收标准并协同研发联调。',
-    value:'资产规则落地与全链路联调验收',
-    valueNote:'基础视频任务全链路跑通；人物授权与动作参考两类异常沉淀为研发可复测基线。',
-    evidenceLink:['generation-check','看生成失败的联调对照'],
-    handoff:{
-      engineering:'交付商品素材使用规则、CLI × Meta Skill 联调报告及阻塞与修复验收单。',
-      excerpts:[
-        ['素材规则摘要','商品结构图用来理解商品、判断失真。生成时按脚本和卖点引用已审核的商品图或动作视频，并核对款式。'],
-        ['联调验收用例摘要','提交带动作参考的视频任务。分别核对预检、实际生成、成片下载和费用回读。基础无人物路径已验证通过，人物授权与参考视频路由当时仍有阻塞。']
-      ],
-      operations:'整理素材使用指引，说明哪些资料用于理解商品、哪些能作为生成参考。把实际遇到的生成异常反馈给研发，配合复测。',
-      prototype:'体验按款式绑定商品素材，再选择本次任务引用。'
-    },
-    steps:[['输入','商品资料、参考素材与创作需求'],['过程','关联素材 → 发起创作 → 回读结果与复测'],['输出','内容资产、生成记录与可复用规则']],
-    focus:'商品资料不等于生成参考。先分清素材用途，再规定如何被任务引用。'
+    name:'NoStudio', descriptor:'品牌 AI 资产与上下文平台', context:'云端资产底座 · 支撑 Studio Work 调取素材与跨端联调',
+    summary:'面向多品牌协作的云端 <strong>AI 资产管理平台</strong>（也是 Studio Work 的底层素材库）——把零散商品资料管清楚，解决换颜色重配规则、传错图白花钱和跨端提交报错难查的问题。',
+    flow:['建立品牌与商品','绑定各款式参考图','扣费前检查缺图','注入生成任务','跨端提交与下载','核对账单扣费'],
+    judgments:[
+      {
+        title:'设计 01 · 同款换颜色自动沿用规则，不重复配置',
+        avoid:'每次做新任务都重新传图配规则，换个颜色又要重来一遍',
+        decide:'梳理出 <mark class="pm-hl">品牌—商品—卖点—Skill—款式图片</mark> 层级：换颜色时<strong>共用卖点和规则自动沿用，只提示替换外观图</strong>。'
+      },
+      {
+        title:'设计 02 · 说明文档与参考图分放，缺图在扣费前拦住',
+        avoid:'把带字详情页和白底参考图混传，缺关键角度也放行扣费出废片',
+        decide:'入口把“给人看的资料”和“喂 AI 的参考图”分开；<mark class="pm-hl">正/侧/背必填图缺项（如 0/3）直接拦住并提示补图</mark>，不白花算力钱。'
+      },
+      {
+        title:'设计 03 · 拉通四步状态核对，定位前后端报错根因',
+        avoid:'前端报“提交失败”就笼统怪模型不稳定，业务和研发来回扯皮',
+        decide:'按 <mark class="pm-hl">本地检查 → 提交 → 下载成片 → 账单扣费</mark> 逐段核对，揪出“本地放行但服务端因人物未激活拒单”的校验不一致并推动修复。'
+      }
+    ],
+    outcome:'资产关联与缺图拦截规则上线，生产到计费全链路跑通 · 交付资产关联与补图需求稿、素材规范、联调验收单与复现报告',
+    capability:'平台资产复用设计 · 扣费前防错交互 · 跨端流程验收与排障'
   },
   yogurt: {
-    name:'茉酸奶', descriptor:'智能督导 Agent', context:'企业 AI 应用 · 面向全国门店体系 / 沪苏率先落地',
-    thesis:'该巡哪家、先巡哪家、到店查什么、整改怎么跟？',
-    problem:'连锁门店的经营、巡检与客诉数据分散，督导依赖人工逐店查表核算风险、安排排期并跟踪整改。',
-    role:'对接业务方梳理巡店与整改口径，通过 SQL 取数核对数据源，设计六维门店健康评分算法、异常排期规则与离线评测集，明确确定性计算与 Skill 编排边界并协同产研对齐接口需求。',
-    value:'自动化批量评估验证 · 面向全国体系、沪苏率先落地',
-    valueNote:'巡检、差评、业绩三类核心规则离线试算基准 100% 复算一致；交付沪苏首批区域风险评审与整改闭环方案。',
-    deliverables:'多维健康评分规则 · 沪苏首批门店评审与排期方案 · 离线评测与接口需求',
-    evidenceLink:['store-review','看单店评审样例'],
-    steps:[['应巡名单','根据经营、巡检和客诉判断哪些店需要巡访。'],['风险排序','按风险证据确定先巡哪家、到店查什么。'],['日程安排','结合督导可用时间排期，保留变更与整改复核入口。']],
-    focus:'需要巡店的名单，与巡店的优先级，是两套判断。风险扣分不直接等于新增任务。'
+    name:'茉酸奶', descriptor:'连锁门店巡访决策 Agent', context:'全国门店体系 · 业务翻译、输入输出定义与产品方案 · 沪苏先行',
+    summary:'面向全国连锁督导（沪苏率先落地）的 <strong>智能巡店排期与整改 Agent</strong>——把分散模糊的巡店诉求翻译成严密的输入输出与产品规则，让督导省去翻多表算分的工夫，也看懂“为什么先巡这家店”。',
+    flow:['业务翻译定输入输出','拆开资格/算分/排期','带扣分依据出月历','请假局部微调门店','同店多任务合一张单','区分打卡与真解决'],
+    judgments:[
+      {
+        title:'设计 01 · 业务翻译定清输入输出：算分归代码，调班归 AI',
+        avoid:'全丢给大模型算分（每次算不一样），或做成传统死报表（临时有事改不动）',
+        decide:'深入一线做<strong>业务翻译、逐环节定义输入输出</strong>：<mark class="pm-hl">固定算分和缺数“待核”交给代码</mark>（1,339 例 100% 算准）；AI 负责<strong>把口头请假转成排期调整，并用人话解释巡店原因</strong>。'
+      },
+      {
+        title:'设计 02 · 四件事拆开算 + 同店多任务合成一张检查单',
+        avoid:'误把“扣分多”当成“乱加巡店次数”；同一家店有两项任务让督导跑两趟',
+        decide:'把 <mark class="pm-hl">去不去、先去谁、哪天去、关没关</mark> 四件事拆开；同一家店撞上月巡和差评专项时，<strong>自动合成一张到店检查单，查完一次分别回填结果</strong>。'
+      },
+      {
+        title:'设计 03 · 让老督导敢信敢用 + 遇异议先查数据不乱改权重',
+        avoid:'只给冷冰冰的分数引发抵触；有人觉得分偏高就拍脑袋改 70/20/10 权重',
+        decide:'日历直接附上<strong>具体哪条食安或差评扣了分</strong>，临时请假 <mark class="pm-hl">只微调 3 家、不动其余 25 家已约行程</mark>；评审有异议时直接查库揪出“自检报告误算扣分”，守住原权重并清零公休冲突。'
+      }
+    ],
+    outcome:'1,339 条门店月度案例离线 100% 算准，沪苏 D01 六家撞公休全部移开 · 交付评分与重排需求稿、SQL 字段对照表、88 店评审包与复跑记录',
+    capability:'业务翻译与输入输出定义 · 代码与 AI 边界切分 · B 端用户体验与查库归因'
   },
   nofile: {
-    name:'NoFile', descriptor:'macOS 桌面文件暂存工具', context:'个人探索 · Vibe Coding · GitHub 开源',
-    thesis:'当下要用的文件，就放在手边。',
-    problem:'高频截图、下载和跨应用传素材时总要反复翻文件夹，频繁打断工作流。',
-    role:'从真实痛点出发，用 AI 辅助独立完成需求定义、交互设计与前端实现（Electron / React / TypeScript），已稳定自用并开源至 GitHub。',
-    value:'桌面悬浮暂存、随拖随取，缩短临时文件流转路径',
-    deliverables:'macOS 桌面端应用 · 45 秒产品演示片 · GitHub 开源仓库',
-    steps:[['输入','截图、下载与剪贴板图片自动进入暂存栏'],['过程','屏幕边缘悬浮预览、快速筛选与自定义入口'],['输出','直接拖入目标应用继续工作']],
-    focus:'临时文件需要的是更短的流转路径，而不是又多一个文件夹。'
+    name:'NoFile', descriptor:'macOS 桌面悬浮文件暂存工具', context:'Vibe Coding 独立产品 · 日常高频自用 · GitHub 开源',
+    summary:'针对平时高频截图、下载文件后要跨软件拖拽，总得来回翻 Finder 文件夹打断思路的痛点，自己动手做的 <strong>macOS 屏幕边悬浮暂存架</strong>。',
+    flow:['自动捕捉新截图/下载','暂存在屏幕边缘','鼠标靠边唤出预览','一把拖进目标窗口','松手自动收起'],
+    judgments:[
+      {
+        title:'设计 01 · 克制做减法，不做第二个复杂文件夹',
+        avoid:'塞进多层分类和复杂标签，反而增加整理负担',
+        decide:'只解决 <strong>“刚截完图 10 秒内拖进聊天框或文档”</strong> 这一个高频动作，零配置装上就能用。'
+      },
+      {
+        title:'设计 02 · 不抢当前窗口焦点的悬浮交互',
+        avoid:'每次拿文件都要切走当前全屏窗口、挡住正在写的东西',
+        decide:'做成 <mark class="pm-hl">自动入架 → 靠边滑出 → 拖走即收</mark>，全程不用切屏，不打断手头工作。'
+      },
+      {
+        title:'设计 03 · 不停留在画图，直接用 AI 写出可用软件',
+        avoid:'只画静态原型空想交互手感',
+        decide:'用 Vibe Coding（Electron / React / TS）独立把桌面软件做出来天天自用，边用边调顺手感并开源。'
+      }
+    ],
+    outcome:'从想法到可用 macOS 软件独立闭环 · 日常稳定自用并开源至 GitHub',
+    capability:'高频痛点做减法 · 轻量不打断交互设计 · Vibe Coding 独立交付'
   }
 };
 
-function storyFigure(src,alt,caption){
+function evidenceCard(badge,src,alt,caption){
   const e=escapeHTML;
-  return `<figure class="story-figure"><a href="${e(src)}" target="_blank" rel="noopener" aria-label="${e(alt)}，打开大图"><img src="${e(src)}" alt="${e(alt)}"></a><figcaption>${e(caption)} <a href="${e(src)}" target="_blank" rel="noopener">查看大图 ↗</a></figcaption></figure>`;
+  return `<figure class="story-evidence-card">
+    <div class="story-card-head"><strong>${e(badge)}</strong><a href="${e(src)}" target="_blank" rel="noopener">查看原图 ↗</a></div>
+    <a class="story-card-img" href="${e(src)}" target="_blank" rel="noopener" aria-label="${e(alt)}，打开大图"><img src="${e(src)}" alt="${e(alt)}" loading="lazy"></a>
+    <figcaption>${e(caption)}</figcaption>
+  </figure>`;
 }
 
-function storyMedia(id,project){
+function renderStoryEvidenceWall(id,project){
   const e=escapeHTML;
   if(id==='notv'){
     const r=project.recordings[0];
-    return `<figure class="story-recording"><video controls playsinline preload="metadata" poster="${e(r.poster)}" aria-label="${e(r.title)}"><source src="${e(r.file)}" type="video/mp4">当前浏览器不支持视频播放，请打开下方录屏链接。</video><figcaption><span><strong>实操录屏 · ${e(r.duration)}</strong>：演示从商品素材与脚本进入 Plan，到批量提交和回看成片的完整过程</span><a href="${e(r.file)}" target="_blank" rel="noopener">单独播放 ↗</a></figcaption></figure>`;
+    return `<section class="story-proof-section" aria-label="真实界面与生产实操实证">
+      <h3>真实证明 01 · 当时带教团队的生产实操录屏与线上工作台</h3>
+      <div class="story-grid-2">
+        <figure class="story-evidence-card story-video-card">
+          <div class="story-card-head"><strong>01 · 生产培训实操录屏（${e(r.duration)} · 可任意拖动进度条）</strong><a href="${e(r.file)}" target="_blank" rel="noopener">单独播放 ↗</a></div>
+          <div class="story-video-wrap story-recording"><video controls playsinline preload="metadata" poster="${e(r.poster)}" aria-label="${e(r.title)}"><source src="${e(r.file)}" type="video/mp4">当前浏览器不支持视频播放，请打开单独播放链接。</video></div>
+          <div class="story-chapters" aria-label="录屏节点跳转">
+            <button type="button" data-story-time="120">▶ 2:00 脚本与素材进计划</button>
+            <button type="button" data-story-time="150">▶ 2:30 批量提交与进度</button>
+            <button type="button" data-story-time="195">▶ 3:15 检查结果与改片</button>
+          </div>
+        </figure>
+        ${evidenceCard(
+          '02 · Studio Work 线上真实工作台（2026.11）',
+          'assets/product-updates/studio-work-20261109.png',
+          'Studio Work 线上工作台界面',
+          '左边用自然语言对话确定商品要求和改片意见，右边按拆好的分镜查看生成进度与成片预览。'
+        )}
+      </div>
+    </section>
+    <section class="story-proof-section" aria-label="模型能力边界与解决方案重构实证">
+      <h3>真实证明 02 · 摸清各视频模型长短板后，怎么调整产品与生产方案</h3>
+      <table class="dossier-table">
+        <thead><tr><th class="nowrap-cell">真实品牌场景</th><th>实测踩到的模型短板</th><th>调整后的产品与生产方案</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap-cell"><strong>开盖、旋杯与多盒结构</strong><br><small>苏泊尔随享杯 / 保温桶</small></td><td>只喂静态商品图去生“一键弹盖、拧下杯盖当小杯倒水、一桶四盒”时，经常凭空多生零件或水流穿模</td><td><strong>静态与动作分流</strong>：普通展示走 <code>4s</code> 多角度图锁外观；开合与倒水镜头强制绑定<strong>同色实拍动作参考视频</strong>锁住手部和零件状态，配 7 组固定样本回归</td></tr>
+          <tr><td class="nowrap-cell"><strong>双人对话与新旧杯同框</strong><br><small>乐扣乐扣星宠杯短剧</small></td><td><code>Seedance 2</code> 拍多镜对话很自然，但两只杯子同框容易串外观；一刀切写“禁所有文字”又会把真 Logo 抹掉</td><td><strong>四槽位固定角色</strong>：锁死 <code>@图片1–4</code> 对应主推杯、无标旧杯和两位主角，扔杯子等负面动作只准绑在旧杯上，并设<strong>“只原位保留真杯标”</strong>规则</td></tr>
+          <tr><td class="nowrap-cell"><strong>包装细小文字与保温参数</strong><br><small>美妆 / 奶粉 / 316L 保温</small></td><td>所有视频模型生配料表小字、内胆 316L 钢印都容易糊成乱码，且靠 AI 画面演温控实验有虚假宣传风险</td><td><strong>生成与实拍/后期明确分工</strong>：AI 只拍日常使用与倒置无水滴画面；配料表、钢印特写与 <code>12h≥60°C</code> 参数直接切<strong>实拍照片或后期字卡配音</strong></td></tr>
+          <tr><td class="nowrap-cell"><strong>人物长口播加展示商品</strong><br><small>满婷 / 纽迪希亚种草</small></td><td>想靠一段长视频同时让人物嘴型自然、手里的商品还不变形，两边很难同时顾好</td><td><strong>先定配音再分轨拼装</strong>：先把配音和节奏定下来，<strong>数字人口播镜头和 AI 商品特写分开生成</strong>，最后按统一明亮色调自动剪到一起</td></tr>
+        </tbody>
+      </table>
+    </section>`;
   }
-  if(id==='nostudio'){
-    const labels=['商品资产','创作','生成记录','Skill'];
-    const notes=['商品资料、素材数量与项目关联，集中在同一个商品入口。','把 Prompt、素材引用与模型参数放在一次任务中。','回看生成结果与状态，再判断哪些内容需要返修。','按适用范围查找规则，核对版本与关联商品。'];
-    return `<section class="story-explorer" aria-label="NoStudio 界面浏览"><div class="story-screen-switch" aria-label="选择产品界面">${labels.map((label,i)=>`<button type="button" data-story-screen="${i}" aria-pressed="${i===0}" aria-controls="story-screen-${i}">${label}</button>`).join('')}</div>${project.productGuide.evidence.map((item,i)=>`<div id="story-screen-${i}" class="story-screen" ${i?'hidden':''}>${storyFigure(item.src,item.alt,'实践版本 · 2026.10.27')}<p class="story-image-note">${e(notes[i])}</p></div>`).join('')}</section>`;
-  }
-  if(id==='yogurt')return storyFigure('assets/works/yogurt-calendar-demo.webp','茉酸奶巡店日历，人员与门店名称已遮挡','这是什么：智能督导巡店日历界面预览（人员与门店已脱敏），用来承接风险排序后的月度排期与到店任务。');
-  if(id==='nofile')return `<figure class="story-recording"><video controls playsinline preload="metadata" poster="assets/works/nofile-film-poster.jpg" aria-label="NoFile 产品演示片"><source src="assets/works/nofile-product-film.mp4" type="video/mp4">当前浏览器不支持视频播放，请打开下方视频链接。</video><figcaption><span><strong>NoFile 产品演示片</strong> · 0:45 · 1080p</span><a href="assets/works/nofile-product-film.mp4" target="_blank" rel="noopener">单独播放 ↗</a></figcaption><p class="story-source">Electron / React / TypeScript 实机界面与核心交互演示 · 公开演示数据</p></figure>`;
-  return storyFigure(project.image,project.alt,'产品概念图 · 实现说明见项目档案');
-}
 
-function renderStoryEvidence(id){
-  if(id==='notv'){
-    return `<section class="story-evidence" aria-label="分镜审核与批量生成">
-      <h3>为什么先审分镜，再批量生成？</h3>
-      <p>一次素材引用错误会影响整批镜头。我在早期流程里把脚本、商品约束和参考素材放进 Plan，提交前先核对关键镜头。</p>
-      <div class="story-chapters" aria-label="跳转到录屏片段">
-        <button type="button" data-story-time="120">2:00 · 查看脚本与素材如何进入 Plan</button>
-        <button type="button" data-story-time="150">2:30 · 提交任务并轮询</button>
-        <button type="button" data-story-time="195">3:15 · 查看生成结果</button>
-      </div>
-      <p class="story-source">录屏演示素材编排、提交与结果回看。P0 需求稿另外定义了首条验证与局部返修，底层功能由研发实现。</p>
-    </section>`;
-  }
   if(id==='nostudio'){
-    return `<section class="story-evidence" aria-label="素材规则与验收">
-      <h3>换了 SKU，哪些素材要重新绑定？</h3>
-      <p>上方的商品资产界面里，牙膏商品卡显示已有 7 份素材。复盘该商品详情时，正面、侧面、背面三个必填素材槽位仍显示 0/3。文件上传后，还要按款式和用途建立绑定。</p>
-      <dl class="story-asset-rules">
-        <div><dt>商品外观</dt><dd>换 SKU 后重新绑定包装、颜色和结构参考，按新商品核对。</dd></div>
-        <div><dt>场景与动作</dt><dd>通用环境图按任务复用。商品特写和使用动作引用新款对应的参考素材。</dd></div>
-        <div><dt>验收示例</dt><dd>检查目标 SKU、素材用途和必填槽位。核对换款后的任务是否仍引用旧款素材。</dd></div>
-      </dl>
-    </section>
-    <section class="story-evidence" id="generation-check" aria-label="联调案例">
-      <h3>预检通过，为什么提交后还是失败？</h3>
-      <div class="story-rework-comparison" aria-label="两条生成路径的联调结果">
-        <div><span>基础任务</span><strong>通过</strong><p>生成成功，可下载视频并查到费用。</p></div>
-        <div><span>带动作参考的任务</span><strong>提交被拒</strong><p>通过预检，实际提交时被拒，未产出视频。</p></div>
+    const cards=[
+      ['01 · 商品资料与必填参考图管理','assets/works/nostudio-current-products.webp','NoStudio 商品资产管理页','按品牌、商品、人物、场景分类管素材，把给人看的说明文档和喂 AI 的正/侧/背参考图分开。'],
+      ['02 · 单次生成任务装配页','assets/works/nostudio-current-creation.webp','NoStudio 多模态创作装配页','在一个页面里看清本次引用的商品图、提示词和模型参数，缺必填图时在提交扣费前直接拦住。'],
+      ['03 · 批量生成结果与返修定位','assets/works/nostudio-current-records.webp','NoStudio 生成记录页','集中回看图片和视频生成状态，哪一段不合格就直接挑出来单独改，不用翻聊天记录找文件。'],
+      ['04 · 团队共享 Skill 规则库','assets/works/nostudio-current-skills.webp','NoStudio SkillHub 界面','把验证好使的品类规则和商品 Skill 存成共享库，标清版本和关联商品，方便同事直接复用。']
+    ];
+    return `<section class="story-proof-section" aria-label="NoStudio 四大核心界面全览">
+      <h3>真实证明 01 · 四大真实系统界面一页全览（2026.10 实践版本，点击可看原图）</h3>
+      <div class="story-grid-2 nostudio-grid">
+        ${cards.map(([b,src,alt,cap])=>evidenceCard(b,src,alt,cap)).join('')}
       </div>
-      <dl class="story-asset-rules">
-        <div><dt>交给研发</dt><dd>分别记录人物素材授权和动作参考两类异常，附上触发条件和复现步骤。</dd></div>
-        <div><dt>验收条件</dt><dd>带参考的任务需生成成功、能下载正确的视频、能查到对应的费用记录。</dd></div>
-      </dl>
+    </section>
+    <section class="story-proof-section" aria-label="槽位规则与跨端联调对账">
+      <h3>真实证明 02 · 缺图拦截与前后端联调验收记录</h3>
+      <table class="dossier-table">
+        <thead><tr><th class="nowrap-cell">测试场景</th><th class="nowrap-cell">提交前检查</th><th>实际表现与查出的原因</th><th>落地的产品与放行要求</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap-cell">牙膏商品切换新款式</td><td class="nowrap-cell">必填参考图 <code>0/3</code></td><td>虽然传了 7 份详情说明文件，但没绑新款式的外观参考图 → 扣费前直接拦住</td><td>说明资料不拿去生成；换款式时保留共性卖点，强制重检外观图</td></tr>
+          <tr><td class="nowrap-cell">普通商品视频生成</td><td class="nowrap-cell">检查通过</td><td>正常提交生成，视频成功下载到本地</td><td>核对账单扣费金额与任务记录完全一致（验收获准放行）</td></tr>
+          <tr><td class="nowrap-cell">带人物与动作参考任务</td><td class="nowrap-cell">本地检查通过</td><td><strong>服务端提交被拒</strong>（查出人物资产未到已激活状态，前后端校验口径没对齐）</td><td>整理最小复现步骤交给研发对齐前后端校验，作为后续发版必测项</td></tr>
+        </tbody>
+      </table>
     </section>`;
   }
+
   if(id==='yogurt'){
-    return `<section class="story-evidence" id="store-review" aria-label="单店评审样例">
-      <h3>为什么这家店排在前面？</h3>
-      <p>从离线评审记录整理的单店样例，门店名和原始经营数值已脱敏。</p>
-      <dl class="story-asset-rules">
-        <div><dt>风险证据</dt><dd>巡检分略降，未触发扣分。低星评价高于同组，业绩也触发了候选风险规则。</dd></div>
-        <div><dt>巡店建议</dt><dd>在同组且数据维度相同的门店里优先关注这家店。排序依据是低星评价和业绩表现。</dd></div>
-        <div><dt>督导核对</dt><dd>确认数据是否准确、扣分轻重是否合理，以及是否有会改变优先级的业务例外。</dd></div>
-      </dl>
-      <p class="story-source">样例展示离线规则的排序理由和评审项。督导采纳情况与实际巡店成效待验证。</p>
-    </section>
-    <section class="story-evidence" aria-label="规则基线与 Agent 分工设计">
-      <h3>为什么不只做传统规则系统？规则基线与 Agent 分工</h3>
-      <p>确定性的风险评分、时段冲突检测与排序重排交由传统规则引擎做基线，不强行用大模型硬算；Agent 的增益在于把督导自然语言请假/例外说明转为结构化约束、调用同一套规则重排，并输出可核对的改动解释。以下用同一批任务对照三种做法：</p>
-      <dl class="story-asset-rules">
-        <div><dt>人工排期</dt><dd>督导手动找出受影响的任务，按原有优先级调整日程。</dd></div>
-        <div><dt>规则重排</dt><dd>排除请假时段，用同一套优先级和可用时段约束重新安排。</dd></div>
-        <div><dt>Agent 辅助</dt><dd>把自然语言请假说明转成排期约束，调用同一套规则重排，解释改动，交给督导确认。</dd></div>
-      </dl>
-      <dl class="story-asset-rules">
-        <div><dt>定量指标</dt><dd>比较调整耗时、高风险门店漏排数和人工改动次数。</dd></div>
-        <div><dt>定性反馈</dt><dd>请督导指出哪些调整可以采纳、原因是否说得清楚，以及哪些例外仍需人工处理。</dd></div>
-      </dl>
-      <p class="story-source">本节为评测设计。已完成的验证是风险规则离线试算与基准复算。</p>
+    return `<section class="story-proof-section" aria-label="茉酸奶三项脱敏原件与复跑对账一页全览">
+      <h3>真实证明 · 请假重排输出、飞书字段规则原稿、月历界面与查库复跑记录（一页全览）</h3>
+      <div class="story-grid-2 yogurt-top-grid">
+        ${evidenceCard(
+          '01 · 11 月 3 日临时请假重排实测图（已脱敏）',
+          'assets/works/yogurt-leave-reschedule.webp',
+          '11月3日临时请假局部重排实测输出',
+          '督导 11 月 3 日临时请假时，只把当天受影响的 3 家店挪到后续空档（橙色标出），其余 25 家已排好的行程原封不动。'
+        )}
+        ${evidenceCard(
+          '02 · 飞书《A1 基础应巡名单》字段与“待核”规则原稿',
+          'assets/works/yogurt-spec-a1.webp',
+          '飞书 A1 基础应巡名单 SQL 字段映射与待核规则原稿',
+          '写清每一步查哪几个数据库字段（storeCode / receivable_amount）；遇到两套状态对不上时标“待核”让人确认，不让 AI 瞎猜。'
+        )}
+      </div>
+      <div class="story-grid-yogurt-bottom">
+        ${evidenceCard(
+          '03 · 智能督导月度巡店日历界面（已脱敏）',
+          'assets/works/yogurt-calendar-demo.webp',
+          '茉酸奶智能督导月度巡店日历界面',
+          '把算出来的风险高低、先去哪家和到店要查的事项落到月历上，督导点开就能看依据（人名与店名已脱敏）。'
+        )}
+        <div class="story-table-panel">
+          <div class="story-card-head"><strong>04 · 沪苏督导评审异议查库与复跑记录（D01 / D02）</strong><span>未盲改 70/20/10 权重</span></div>
+          <table class="dossier-table">
+            <thead><tr><th class="nowrap-cell">核验环节</th><th>一线反馈的问题与查库发现</th><th>修完数据口径后的实际结果</th></tr></thead>
+            <tbody>
+              <tr><td class="nowrap-cell">全国历史样本验算</td><td>拿 1,339 条门店月度记录跑 33 套参数方案（覆盖巡检、差评、业绩）</td><td>用固定代码复算 <strong>100% 结果一致</strong>，整理出 88 家门店样例给业务方核对</td></tr>
+              <tr><td class="nowrap-cell">沪苏 <code>D01</code>（27 家）</td><td>督导觉得 6 家分偏高 → 查库发现把 4 份“督导日常自检”误算成了食安差评扣分；另有 6 家排到了公休日</td><td>剔除误混入的自检记录并补上公休表后，<strong>6 家撞公休全部移开</strong>，同天跨远区从 <code>4 组降到 2 组</code></td></tr>
+              <tr><td class="nowrap-cell">沪苏 <code>D02</code>（23 家）</td><td>9 家扣分来源存疑（查出 8 份自检混入）；虹口和青浦排在同一天跑不过来</td><td>把虹口/青浦拆到不同天；对比 65/25/10 等多组权重排序一致，证明问题在脏数据不在权重</td></tr>
+              <tr><td class="nowrap-cell"><code>S8</code> 整改跟进闭环</td><td>以前督导打完到店卡，单子就算完了，问题其实没改掉</td><td>对接慧运营回传，把<strong>「人已到店」「检查做完」「隐患真改完」</strong>分成三个状态单独记</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>`;
+  }
+
+  if(id==='nofile'){
+    return `<section class="story-proof-section" aria-label="NoFile 实机演示">
+      <h3>真实证明 · 45 秒实机操作录屏</h3>
+      <figure class="story-evidence-card story-video-card story-nofile-video">
+        <div class="story-card-head"><strong>NoFile 实机演示片 · 0:45（可任意拖动进度条）</strong><a href="assets/works/nofile-product-film.mp4" target="_blank" rel="noopener">单独播放 ↗</a></div>
+        <div class="story-video-wrap story-recording"><video controls playsinline preload="metadata" poster="assets/works/nofile-film-poster.jpg" aria-label="NoFile 产品演示片"><source src="assets/works/nofile-product-film.mp4" type="video/mp4">当前浏览器不支持视频播放，请打开单独播放链接。</video></div>
+      </figure>
     </section>`;
   }
   return '';
 }
 
-function renderReworkExample(){
-  return `<section class="story-evidence story-rework" id="retake" aria-label="苏泊尔镜头返工案例">
-    <h3>苏泊尔保温桶 · 多出来的第五个餐盒</h3>
-    <div class="story-rework-comparison" aria-label="返工前后的镜头方案">
-      <div><span>原方案</span><strong>8 秒</strong><p>逐盒快切，试片出现多余餐盒与食物漂移。</p></div>
-      <div><span>修订方案</span><strong>4 秒</strong><p>用一桶四盒的参考图固定商品结构，先展示全貌，再依次给四个固定盒位各一个近景。</p></div>
-    </div>
-    <dl class="story-asset-rules">
-      <div><dt>发现问题与取舍</dt><dd>8 秒内限制餐盒移动仍会重复建模，纯调 Prompt 治标不治本；果断缩短为 4 秒并固定“一桶四盒”摆位与参考图结构。</dd></div>
-      <div><dt>规则沉淀与研发验收</dt><dd>把时长、盒数、摆位与参考图校验写入 SKU Skill 前置检查，配合 P0 定义的局部重跑机制，单镜头返工不再触发整片重做。</dd></div>
-      <div><dt>验证与持续迭代</dt><dd>该 SKU 的 7 组回归检查与 3 份代表任务计划全部通过；同类规则沉淀为团队可复用指引，一线新卡点持续反哺研发与 Skill 迭代。</dd></div>
-    </dl>
-    <p class="story-source">依据苏泊尔 3.1L 保温桶 SKU Skill 迭代与试片记录。</p>
-  </section>`;
-}
-
 function renderProjectStory(id){
   const e=escapeHTML,s=projectStories[id],p=projects[id];
-  const officialMap={notv:['查看 Studio Work 产品介绍','https://studio.nodesk.art/studio-work'],nostudio:['查看 NoStudio 官网','https://studio.nodesk.art/']};
+  const officialMap={notv:['产品介绍','https://studio.nodesk.art/studio-work'],nostudio:['产品官网','https://studio.nodesk.art/']};
   const official=officialMap[id]?`<a class="story-official-btn" href="${officialMap[id][1]}" target="_blank" rel="noopener noreferrer">${officialMap[id][0]} ↗</a>`:'';
-  const repoLink=p.url?`<a class="story-official-btn" href="${e(p.url)}" target="_blank" rel="noopener noreferrer">查看 GitHub 源码 ↗</a>`:'';
-  const stepCards=`<section class="story-flow" aria-label="核心工作流"><ol>${s.steps.map(([label,text],i)=>`<li><span>Step ${i+1} · ${e(label)}</span><p>${e(text)}</p></li>`).join('')}</ol></section>`;
+  const repoLink=p.url?`<a class="story-official-btn" href="${e(p.url)}" target="_blank" rel="noopener noreferrer">GitHub 源码 ↗</a>`:'';
+  const flowHtml=s.flow.map((step,idx)=>`<span class="flow-chip"><em>${idx+1}</em>${e(step)}</span>`).join('<i class="flow-sep" aria-hidden="true">→</i>');
+  const cardsHtml=s.judgments.map(j=>`<article class="pm-judgment-card">
+    <h4>${e(j.title)}</h4>
+    <p class="j-avoid"><span>常见坑</span>${e(j.avoid)}</p>
+    <p class="j-decide"><span>我的设计</span>${j.decide}</p>
+  </article>`).join('');
+
   return `<article class="project-story">
-    <header class="story-heading"><div><p>${e(s.context)}</p><h2 id="dialog-title">${e(s.name)}<small>（${e(s.descriptor)}）</small></h2></div>${official||repoLink}</header>
-    <div class="story-overview">
-      <section class="story-first-read" aria-label="核心叙事">
-        <h3>${e(s.thesis)}</h3>
-        <dl>
-          <div><dt>业务痛点</dt><dd>${e(s.problem)}</dd></div>
-          <div><dt>我的工作</dt><dd>${e(s.role)}</dd></div>
-        </dl>
-        <section class="story-impact" aria-label="核心结果">
-          <h4>落地结果</h4>
-          <p class="story-value">${e(s.value)}</p>
-          ${s.valueNote?`<p class="story-value-note">${e(s.valueNote)}</p>`:''}
-        </section>
-      </section>
-      <div class="story-primary-media">${storyMedia(id,p)}</div>
-    </div>
-    ${stepCards}
-    ${id!=='notv'?renderStoryEvidence(id):''}
+    <header class="story-heading">
+      <div><p>${e(s.context)}</p><h2 id="dialog-title">${e(s.name)}<small>（${e(s.descriptor)}）</small></h2></div>
+      <div class="story-header-actions">${official||repoLink}</div>
+    </header>
+
+    <section class="pm-brief-box" aria-label="项目定位与链路">
+      <p class="pm-brief-lead">${s.summary}</p>
+      <div class="pm-flow-bar" aria-label="产品完整链路">${flowHtml}</div>
+    </section>
+
+    <section class="pm-judgment-section" aria-label="核心产品设计与取舍">
+      <div class="pm-sec-head">
+        <h3>三个关键产品设计（为什么这么做）</h3>
+        <span>对比容易踩的坑，讲清实际落地的产品逻辑</span>
+      </div>
+      <div class="pm-judgment-grid">${cardsHtml}</div>
+      <div class="pm-takeaway-strip">
+        <div><span class="takeaway-tag takeaway-ink">实际产出</span><p>${e(s.outcome)}</p></div>
+        <div><span class="takeaway-tag takeaway-accent">核心能力</span><p><strong>${e(s.capability)}</strong></p></div>
+      </div>
+    </section>
+
+    ${renderStoryEvidenceWall(id,p)}
   </article>`;
 }
 
 document.addEventListener('click',event=>{
-  const evidence=event.target.closest('[data-story-evidence]');
-  if(evidence){
-    const id=evidence.dataset.storyEvidence;
-    const heading=evidence.closest('.project-story').querySelector(id?`#${id} h3`:'.story-evidence h3');
-    if(!heading)return;
-    heading.tabIndex=-1;
-    heading.focus({preventScroll:true});
-    heading.scrollIntoView({block:'start'});
-    return;
-  }
   const chapter=event.target.closest('[data-story-time]');
   if(chapter){
     const video=chapter.closest('.project-story').querySelector('.story-recording video');
-    video.currentTime=Number(chapter.dataset.storyTime);
+    if(!video)return;
+    const targetTime=Number(chapter.dataset.storyTime);
+    const applySeek=()=>{video.currentTime=targetTime;video.play().catch(()=>{});};
+    if(video.readyState>=1)applySeek();
+    else{video.addEventListener('loadedmetadata',applySeek,{once:true});video.load();}
     video.scrollIntoView({block:'nearest'});
-    video.focus({preventScroll:true});
-    video.play().catch(()=>{});
-    return;
   }
-  const button=event.target.closest('[data-story-screen]');
-  if(!button)return;
-  const explorer=button.closest('.story-explorer');
-  explorer.querySelectorAll('[data-story-screen]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-  explorer.querySelectorAll('.story-screen').forEach((panel,i)=>{panel.hidden=String(i)!==button.dataset.storyScreen;});
 });
