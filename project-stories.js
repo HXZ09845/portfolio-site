@@ -61,7 +61,7 @@ const projectStories = {
       {
         title:'设计 01 · 业务翻译定清输入输出：算分归代码，调班归 AI',
         avoid:'全丢给大模型算分（每次算不一样），或做成传统死报表（临时有事改不动）',
-        decide:'深入一线做<strong>业务翻译、逐环节定义输入输出</strong>：<mark class="pm-hl">固定算分和缺数“待核”交给代码</mark>（1,339 例 100% 算准）；AI 负责<strong>把口头请假转成排期调整，并用人话解释巡店原因</strong>。'
+        decide:'深入一线做<strong>业务翻译、逐环节定义输入输出</strong>：<mark class="pm-hl">固定算分和缺数“待核”交给代码</mark>（完成全国历史样本离线批量试算与规则校验）；AI 负责<strong>把口头请假转成排期调整，并用人话解释巡店原因</strong>。'
       },
       {
         title:'设计 02 · 四件事拆开算 + 同店多任务合成一张检查单',
@@ -74,7 +74,7 @@ const projectStories = {
         decide:'日历直接附上<strong>具体哪条食安或差评扣了分</strong>，临时请假 <mark class="pm-hl">只微调 3 家、不动其余 25 家已约行程</mark>；评审有异议时直接查库揪出“自检报告误算扣分”，守住原权重并清零公休冲突。'
       }
     ],
-    outcome:'1,339 条门店月度案例离线 100% 算准，沪苏 D01 六家撞公休全部移开 · 交付评分与重排需求稿、SQL 字段对照表、88 店评审包与复跑记录',
+    outcome:'完成全国历史样本离线批量试算与规则校验，沪苏 D01 六家撞公休全部移开 · 交付评分与重排需求稿、SQL 字段对照表与复跑记录',
     capability:'业务翻译与输入输出定义 · 代码与 AI 边界切分 · B 端用户体验与查库归因'
   },
   nofile: {
@@ -205,7 +205,7 @@ function renderStoryEvidenceWall(id,project){
           <table class="dossier-table">
             <thead><tr><th class="nowrap-cell">核验环节</th><th>一线反馈的问题与查库发现</th><th>修完数据口径后的实际结果</th></tr></thead>
             <tbody>
-              <tr><td class="nowrap-cell">全国历史样本验算</td><td>拿 1,339 条门店月度记录跑 33 套参数方案（覆盖巡检、差评、业绩）</td><td>用固定代码复算 <strong>100% 结果一致</strong>，整理出 88 家门店样例给业务方核对</td></tr>
+              <tr><td class="nowrap-cell">全国历史样本验算</td><td>基于全国门店历史记录批量试算多套参数方案（覆盖巡检、差评、业绩）</td><td>用固定代码脚本完成<strong>离线批量试算与规则校验</strong>，确认算分逻辑无漂移并输出复跑记录</td></tr>
               <tr><td class="nowrap-cell">沪苏 <code>D01</code>（27 家）</td><td>督导觉得 6 家分偏高 → 查库发现把 4 份“督导日常自检”误算成了食安差评扣分；另有 6 家排到了公休日</td><td>剔除误混入的自检记录并补上公休表后，<strong>6 家撞公休全部移开</strong>，同天跨远区从 <code>4 组降到 2 组</code></td></tr>
               <tr><td class="nowrap-cell">沪苏 <code>D02</code>（23 家）</td><td>9 家扣分来源存疑（查出 8 份自检混入）；虹口和青浦排在同一天跑不过来</td><td>把虹口/青浦拆到不同天；对比 65/25/10 等多组权重排序一致，证明问题在脏数据不在权重</td></tr>
               <tr><td class="nowrap-cell"><code>S8</code> 整改跟进闭环</td><td>以前督导打完到店卡，单子就算完了，问题其实没改掉</td><td>对接慧运营回传，把<strong>「人已到店」「检查做完」「隐患真改完」</strong>分成三个状态单独记</td></tr>
